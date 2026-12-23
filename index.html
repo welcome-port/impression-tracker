@@ -47,8 +47,7 @@
 <script>
 // To change a tracker, edit the text before and after the ID here.
 const TEMPLATES = [
-  { name: "Standard", before: "https://gdege.hit.gemius.pl/_sslredir/hitredir/id=", after: "=/url=" },
-  { name: "OK.ru", before: "https://gdege.hit.gemius.pl/_{{Random}}/redot.gif?id=", after: "=" },
+  { name: "Your tracker", before: "https://gdege.hit.gemius.pl/_sslredir/hitredir/id=", after: "=/url=" },
 ];
 
 // Keeps only the ID part, even if a whole tracker or a trailing "=" was pasted.
@@ -71,7 +70,7 @@ const cards = TEMPLATES.map(t => {
   section.querySelector("h2").textContent = t.name;
   const button = section.querySelector("button");
   const code = section.querySelector(".code");
-  button.setAttribute("aria-label", "Copy " + t.name + " tracker");
+  button.setAttribute("aria-label", "Copy: " + t.name);
   button.addEventListener("click", async () => {
     let ok = true;
     try { await navigator.clipboard.writeText(code.textContent); }
